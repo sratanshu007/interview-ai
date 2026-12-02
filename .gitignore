@@ -1,6 +1,26 @@
+# dependencies
 node_modules/
+
+# build output (recreated by `npm run build` / `npm run dist`)
 dist/
 release/
-*.log
-.DS_Store
+# onnxruntime WASM, copied by scripts/copy-ort.mjs
 src/renderer/public/ort/
+
+# secrets - never commit keys
+.env
+.env.*
+!.env.example
+
+# logs, caches, test output
+*.log
+npm-debug.log*
+coverage/
+.vite/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
