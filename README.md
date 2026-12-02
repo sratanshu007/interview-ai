@@ -105,6 +105,3 @@ Local Whisper (model download, real transcription), real Ollama and your own clo
 | Hindi transcribed poorly | Use the `small` Whisper model or cloud Whisper; set Spoken language to हिन्दी |
 | Remote interviewer not heard | The mic hears your speakers. For cleaner capture pick a virtual/loopback input device in *Settings → Microphone* (you install and consent to that device yourself) |
 | “Could not download the Whisper model” | Needs internet once; or switch to cloud/self-hosted Whisper |
-
-## License
-MIT
