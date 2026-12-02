@@ -1,0 +1,47 @@
+appId: com.interviewai.copilot
+productName: InterviewAI
+copyright: Copyright (c) InterviewAI
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**
+  - build/icon.png
+  - package.json
+asar: true
+npmRebuild: false
+
+mac:
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+    - target: zip
+      arch: [x64, arm64]
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    NSMicrophoneUsageDescription: InterviewAI listens to the microphone only while you press Start listening, to transcribe interview questions.
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Office
+  maintainer: InterviewAI <support@interviewai.local>
+  synopsis: Real-time AI interview copilot
+  desktop:
+    entry:
+      Name: InterviewAI
+      Comment: Real-time AI interview copilot
