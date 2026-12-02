@@ -81,11 +81,18 @@ src/
     components/      UI kit, live panel, answer cards, status indicators, chrome
     views/           Coding, History, Resume, Models, Settings
 tests/             unit/, integration/ (real HTTP+WS backend), e2e/ (real Electron app), fixtures/
-docs/              ARCHITECTURE.md, API.md, DATABASE.md, SECURITY.md, TESTING.md
 scripts/           dev runner, esbuild main bundle, ONNX runtime copy, dist pruning
 ```
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for data flow, [docs/API.md](docs/API.md) for REST/WebSocket APIs, [docs/DATABASE.md](docs/DATABASE.md) for the schema, [docs/SECURITY.md](docs/SECURITY.md) for the threat model and [docs/TESTING.md](docs/TESTING.md) for testing.
+## Tests
+
+```bash
+npm run typecheck   # TypeScript, main/server/shared/tests + renderer
+npm test            # unit + integration tests (105 tests)
+npm run build && xvfb-run -a npm run test:e2e   # real Electron app; on macOS/Windows drop xvfb-run
+```
+
+Local Whisper (model download, real transcription), real Ollama and your own cloud keys cannot be automated here, so check those once by hand: start listening with the local engine and speak an English and a Hindi question, press *Test connection* on each provider you use, and confirm the REC indicator turns off after stopping.
 
 ## Troubleshooting
 
@@ -101,5 +108,3 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for data flow, [docs/API.md](do
 
 ## License
 MIT
-# interview-ai
-# interview-ai
